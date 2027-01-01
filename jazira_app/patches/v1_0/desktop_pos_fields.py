@@ -160,7 +160,7 @@ FIELDS = {'POS Invoice': [{'fieldname': 'custom_active_cashier',
                                  "yoki 4). Maks 4 ga cheklangan — chunki cart panel kichik bo'lib "
                                  'qoladi.',
                   'allow_on_submit': 1},
-                 {'fieldname': 'custom_quick_items',
+                 {'fieldname': 'custom_quick_items_json',
                   'label': 'Tezkor sotuv tovarlari (JSON)',
                   'fieldtype': 'Small Text',
                   'insert_after': 'custom_quick_slots_count',

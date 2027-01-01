@@ -15,3 +15,4 @@ jazira_app.patches.v1_0.register_opening_field
 jazira_app.patches.v1_0.exchange_of_field
 jazira_app.patches.v1_0.desktop_pos_fields
 jazira_app.patches.v1_0.closing_telegram_fields
+jazira_app.patches.v1_0.quick_items_json_field

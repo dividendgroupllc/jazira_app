@@ -682,6 +682,11 @@ def freeTable(table, reason, active_cashier="", active_cashier_role="Kassir"):
 
 # ── Menyu: tezkor tovarlar, tartib ──────────────────────────────────
 
+#: `custom_quick_items` EMAS: u nomni ury fixture'i jadval (POS Quick Item) qilib
+#: yaratadi va har migrate'da qaytaradi — bazada bunday ustun bo'lmaydi.
+QUICK_ITEMS_FIELD = "custom_quick_items_json"
+
+
 def _quick_slots(value) -> int:
     return max(3, min(cint(value) or 3, 4))
 
@@ -700,7 +705,7 @@ def _get_menu_for_profile(pos_profile: str) -> str:
 
 @frappe.whitelist()
 def save_pos_quick_items(pos_profile, items, slots_count=3):
-    """Tezkor sotuv slotlarini `POS Profile.custom_quick_items` ga saqlash.
+    """Tezkor sotuv slotlarini `POS Profile.custom_quick_items_json` ga saqlash.
 
     POS `[{"item_code", "slot_idx"}]` yuboradi (faqat to'ldirilgan slotlar);
     server `{slot_idx: item_code}` ko'rinishida saqlaydi.
@@ -721,7 +726,7 @@ def save_pos_quick_items(pos_profile, items, slots_count=3):
     frappe.db.set_value(
         "POS Profile",
         pos_profile,
-        {"custom_quick_items": json.dumps(mapping, ensure_ascii=False),
+        {QUICK_ITEMS_FIELD: json.dumps(mapping, ensure_ascii=False),
          "custom_quick_slots_count": slots},
         update_modified=True,
     )
@@ -730,7 +735,7 @@ def save_pos_quick_items(pos_profile, items, slots_count=3):
 
 def _quick_items_for_pos(pos_profile: str, slots: int) -> list:
     """Saqlangan tezkor tovarlar → POS kutgan slot massivi (`None` = bo'sh slot)."""
-    raw = _loads(frappe.db.get_value("POS Profile", pos_profile, "custom_quick_items"), {})
+    raw = _loads(frappe.db.get_value("POS Profile", pos_profile, QUICK_ITEMS_FIELD), {})
     if isinstance(raw, list):  # eski format — oddiy ro'yxat
         raw = {str(i): v for i, v in enumerate(raw, start=1) if isinstance(v, str)}
     if not isinstance(raw, dict):
