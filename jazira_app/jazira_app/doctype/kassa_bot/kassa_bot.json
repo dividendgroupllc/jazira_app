@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-28 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "bot_token",
+  "group_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Yoqilgan",
+   "default": "1",
+   "description": "O'chirilsa, kassa yopilganda xabar yuborilmaydi."
+  },
+  {
+   "fieldname": "bot_token",
+   "fieldtype": "Password",
+   "label": "Telegram bot token",
+   "length": 200,
+   "mandatory_depends_on": "enabled",
+   "description": "@BotFather bergan token."
+  },
+  {
+   "fieldname": "group_id",
+   "fieldtype": "Data",
+   "label": "Guruh ID",
+   "mandatory_depends_on": "enabled",
+   "description": "Odatda minus bilan boshlanadi, masalan -1001234567890. Bot shu guruhga qo'shilgan bo'lishi kerak."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-28 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Jazira App",
+ "name": "Kassa Bot",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

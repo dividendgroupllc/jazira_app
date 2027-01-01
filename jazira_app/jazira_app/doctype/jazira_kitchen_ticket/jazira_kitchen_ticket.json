@@ -1,0 +1,294 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-20 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ticket_id",
+  "status",
+  "production_unit",
+  "ticket_number",
+  "column_break_head",
+  "invoice",
+  "order_ref",
+  "branch",
+  "pos_profile",
+  "prep_minutes",
+  "section_order",
+  "order_type",
+  "table",
+  "cashier",
+  "source_device",
+  "column_break_order",
+  "cook",
+  "comment",
+  "items",
+  "section_times",
+  "ordered_at",
+  "delivered_at",
+  "started_at",
+  "ready_at",
+  "cancelled_at",
+  "column_break_times",
+  "wait_seconds",
+  "prep_seconds",
+  "total_seconds",
+  "time_estimated",
+  "section_stock",
+  "stock_status",
+  "stock_entries",
+  "column_break_stock",
+  "stock_error"
+ ],
+ "fields": [
+  {
+   "fieldname": "ticket_id",
+   "fieldtype": "Data",
+   "label": "Ticket ID (UUID)",
+   "reqd": 1,
+   "unique": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Holat",
+   "options": "Yangi\nTayyorlanmoqda\nTayyor\nBekor qilingan",
+   "default": "Yangi",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "production_unit",
+   "fieldtype": "Link",
+   "label": "Yo'nalish",
+   "options": "URY Production Unit",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "ticket_number",
+   "fieldtype": "Data",
+   "label": "Stiker / raqam",
+   "in_list_view": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_head",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoice",
+   "fieldtype": "Link",
+   "label": "POS Invoice",
+   "options": "POS Invoice",
+   "read_only": 1
+  },
+  {
+   "fieldname": "order_ref",
+   "fieldtype": "Data",
+   "label": "Kassa buyurtma ID (client_ref)",
+   "read_only": 1,
+   "description": "Kassa yaratgan UUID — POS Invoice.custom_client_ref bilan bog'lanadi"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Filial",
+   "options": "Branch",
+   "in_standard_filter": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile",
+   "options": "POS Profile",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_order",
+   "fieldtype": "Section Break",
+   "label": "Buyurtma"
+  },
+  {
+   "fieldname": "order_type",
+   "fieldtype": "Data",
+   "label": "Buyurtma turi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "table",
+   "fieldtype": "Data",
+   "label": "Stol",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cashier",
+   "fieldtype": "Data",
+   "label": "Kassir",
+   "read_only": 1
+  },
+  {
+   "fieldname": "source_device",
+   "fieldtype": "Link",
+   "label": "Kassa qurilmasi",
+   "options": "Jazira POS Device",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_order",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "cook",
+   "fieldtype": "Data",
+   "label": "Oshpaz",
+   "read_only": 1
+  },
+  {
+   "fieldname": "comment",
+   "fieldtype": "Small Text",
+   "label": "Izoh",
+   "read_only": 1
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Mahsulotlar",
+   "options": "Jazira Kitchen Ticket Item",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_times",
+   "fieldtype": "Section Break",
+   "label": "Vaqtlar (server vaqti)"
+  },
+  {
+   "fieldname": "ordered_at",
+   "fieldtype": "Datetime",
+   "label": "Zakaz tushdi (kassa)",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "delivered_at",
+   "fieldtype": "Datetime",
+   "label": "Oshxonaga yetib keldi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "started_at",
+   "fieldtype": "Datetime",
+   "label": "Tayyorlash boshlandi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "ready_at",
+   "fieldtype": "Datetime",
+   "label": "Tayyor bo'ldi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cancelled_at",
+   "fieldtype": "Datetime",
+   "label": "Bekor qilindi",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_times",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "wait_seconds",
+   "fieldtype": "Int",
+   "label": "Kutish (s): yetib kelish → boshlash",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prep_seconds",
+   "fieldtype": "Int",
+   "label": "Tayyorlash (s): boshlash → tayyor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_seconds",
+   "fieldtype": "Int",
+   "label": "Umumiy (s): zakaz → tayyor",
+   "read_only": 1
+  },
+  {
+   "fieldname": "time_estimated",
+   "fieldtype": "Check",
+   "label": "Vaqt taxminiy",
+   "read_only": 1,
+   "description": "Kamida bitta voqea vaqti server soati bilan tasdiqlanmagan (qurilma oflayn qayta yoqilgan)"
+  },
+  {
+   "fieldname": "prep_minutes",
+   "fieldtype": "Int",
+   "label": "Rejadagi vaqt (daqiqa)",
+   "read_only": 1,
+   "description": "Oshpaz turi (yoki mahsulot) sozlamasidan — ekrandagi taymer"
+  },
+  {
+   "fieldname": "section_stock",
+   "fieldtype": "Section Break",
+   "label": "Ishlab chiqarish (sklad)"
+  },
+  {
+   "fieldname": "stock_status",
+   "fieldtype": "Select",
+   "label": "Ishlab chiqarish holati",
+   "options": "\nKutilmoqda\nBajarildi\nKerak emas\nXato",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "stock_entries",
+   "fieldtype": "Small Text",
+   "label": "Stock Entry hujjatlari",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_stock",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stock_error",
+   "fieldtype": "Small Text",
+   "label": "Xato",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-20 20:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Jazira App",
+ "name": "Jazira Kitchen Ticket",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 0,
+   "create": 0,
+   "delete": 1,
+   "print": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:ticket_id",
+ "title_field": "ticket_number",
+ "show_title_field_in_link": 0,
+ "track_changes": 0
+}

@@ -93,6 +93,20 @@ doc_events = {
         # To'lov qilinganda (submit) URY Table occupied flagini tozalash
         # Counter-service model: stiker raqamlari qayta ishlatilishi uchun
         "on_submit": "jazira_app.jazira_app.overrides.pos_invoice.on_submit",
+        # Oshxonada tayyor bo'lgan zakazni bekor qilib bo'lmaydi
+        "before_cancel": "jazira_app.kitchen.stock.before_cancel_pos_invoice",
+    },
+    "URY Production Unit": {
+        # Oshpaz PIN'lari: 4 xonali, takrorlanmas
+        "validate": "jazira_app.kitchen.api.validate_production_unit",
+    },
+    "POS Closing Entry": {
+        # Oshxona ekranidan o'tmagan retseptli taomlarni ishlab chiqarish (zaxira yo'l)
+        "on_submit": [
+            "jazira_app.kitchen.stock.on_pos_closing_submit",
+            # Telegram guruhga hisobot ("Kassa Bot" sahifasida yoqilgan bo'lsa)
+            "jazira_app.overrides.closing_report.on_submit",
+        ],
     },
     # Sales Order inter-company avtomatlashtirish ury app'ga ko'chirildi
     # (ury.ury.hooks.sklad_sales_order) — double-invoicing oldini olish uchun.
@@ -107,6 +121,61 @@ doc_events = {
         "on_submit": "jazira_app.jazira_app.overrides.purchase_order.on_submit",
         "on_cancel": "jazira_app.jazira_app.overrides.purchase_order.on_cancel",
     },
+}
+
+# Whitelisted metod override'lari
+# --------------------------------
+DESKTOP_POS_METHODS = [
+    # Kassa smenasi
+    "checkPosOpening",
+    "createPosOpening",
+    "getPosClosingData",
+    "createPosClosing",
+    "cleanupOrphanTables",
+    # Kutilayotgan buyurtmalar
+    "getPendingOrders",
+    "getPendingOrderCounts",
+    "getPendingOrderDetail",
+    "cancelPendingOrder",
+    # Stol / xona
+    "getTables",
+    "getRoomsForBranch",
+    "freeTable",
+    # Sozlamalar
+    "get_pos_cashiers",
+    "get_printer_config",
+    "save_pos_quick_items",
+    # Menyu — kategoriya/tovar tartibi
+    "getMenuCourses",
+    "saveMenuCourseOrder",
+    "saveMenuItemOrder",
+    # Profil — upstream `getPosProfile` ustiga Desktop POS maydonlari
+    "getPosProfile",
+]
+
+override_whitelisted_methods = {
+    # Desktop POS chaqiradigan, upstream ury'da yo'q metodlar (overrides/desktop_pos.py)
+    **{
+        f"ury.ury_pos.api.{_m}": f"jazira_app.overrides.desktop_pos.{_m}"
+        for _m in DESKTOP_POS_METHODS
+    },
+    # ury faqat "URY Menu Item".disabled ni tekshiradi, Item.disabled ni emas —
+    # o'chirilgan tovarlar POS menyusiga tushib qolardi. Wrapper ularni filtrlaydi.
+    # Desktop POS ham, ury'ning Vue POS'i ham bu metodni /api/method orqali
+    # chaqiradi, ya'ni ikkalasi ham shu override'dan o'tadi.
+    "ury.ury_pos.api.getRestaurantMenu": "jazira_app.overrides.ury_menu.getRestaurantMenu",
+    # ury cancel_order chekni to'g'ridan-to'g'ri bazada bekor qiladi (before_cancel
+    # hook ishlamaydi) — oshxonada tayyor bo'lgan zakaz uchun taqiq shu yerda
+    "ury.ury.doctype.ury_order.ury_order.cancel_order": "jazira_app.kitchen.stock.cancel_order",
+    # Stiker raqami, faol kassir va takroriy zakazdan himoya (client_ref)
+    "ury.ury.doctype.ury_order.ury_order.sync_order": "jazira_app.overrides.ury_order.sync_order",
+    "ury.ury.doctype.ury_order.ury_order.make_invoice": "jazira_app.overrides.ury_order.make_invoice",
+}
+
+# Bitta smenada bir nechta kassir — yakuniy yopilishga hamma cheklar kiradi
+override_doctype_class = {
+    "POS Closing Entry": "jazira_app.overrides.pos_closing.JaziraPOSClosingEntry",
+    "Sub POS Closing": "jazira_app.overrides.pos_closing.JaziraSubPOSClosing",
 }
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -252,6 +321,11 @@ doctype_js = {
 
 # Scheduled Tasks
 # ---------------
+
+scheduler_events = {
+    # Internet bo'lmagani uchun ketmagan kassa hisobotlari
+    "cron": {"*/10 * * * *": ["jazira_app.overrides.closing_report.retry"]},
+}
 
 # scheduler_events = {
 # 	"all": [

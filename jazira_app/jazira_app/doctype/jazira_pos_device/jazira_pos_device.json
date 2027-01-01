@@ -1,0 +1,164 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-20 17:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "device_name",
+  "device_type",
+  "enabled",
+  "column_break_main",
+  "branch",
+  "pos_profile",
+  "production_unit",
+  "section_network",
+  "ip_address",
+  "port",
+  "column_break_net",
+  "device_token",
+  "section_status",
+  "last_seen",
+  "last_ip",
+  "column_break_status",
+  "app_version"
+ ],
+ "fields": [
+  {
+   "fieldname": "device_name",
+   "fieldtype": "Data",
+   "label": "Qurilma nomi",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "Masalan: Kassa 1 (XalqBank), Oshxona Pitsa (XalqBank)"
+  },
+  {
+   "fieldname": "device_type",
+   "fieldtype": "Select",
+   "label": "Turi",
+   "options": "Kassa\nOshxona",
+   "reqd": 1,
+   "default": "Kassa",
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Faol",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Filial",
+   "options": "Branch",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "pos_profile",
+   "fieldtype": "Link",
+   "label": "POS Profile",
+   "options": "POS Profile"
+  },
+  {
+   "fieldname": "production_unit",
+   "fieldtype": "Link",
+   "label": "Oshxona yo'nalishi (Production Unit)",
+   "options": "URY Production Unit",
+   "depends_on": "eval:doc.device_type==\"Oshxona\"",
+   "mandatory_depends_on": "eval:doc.device_type==\"Oshxona\"",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_network",
+   "fieldtype": "Section Break",
+   "label": "Lokal tarmoq (LAN)"
+  },
+  {
+   "fieldname": "ip_address",
+   "fieldtype": "Data",
+   "label": "Statik IP manzil",
+   "in_list_view": 1,
+   "description": "Router'da DHCP reservation (MAC → IP) qilingan manzil. Masalan: 192.168.1.21"
+  },
+  {
+   "fieldname": "port",
+   "fieldtype": "Int",
+   "label": "Port",
+   "default": "8765",
+   "description": "Oshxona ekrani shu portda kassadan zakaz qabul qiladi"
+  },
+  {
+   "fieldname": "column_break_net",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "device_token",
+   "fieldtype": "Password",
+   "label": "Maxfiy kalit (token)",
+   "description": "LAN xabarlarini imzolash uchun. Bo'sh qoldirilsa avtomatik yaratiladi."
+  },
+  {
+   "fieldname": "section_status",
+   "fieldtype": "Section Break",
+   "label": "Holat",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "last_seen",
+   "fieldtype": "Datetime",
+   "label": "Oxirgi aloqa",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_ip",
+   "fieldtype": "Data",
+   "label": "Oxirgi IP (server ko'rgan)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "app_version",
+   "fieldtype": "Data",
+   "label": "Ilova versiyasi",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-20 17:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Jazira App",
+ "name": "Jazira POS Device",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "share": 1,
+   "print": 1,
+   "email": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "autoname": "field:device_name",
+ "title_field": "device_name"
+}
