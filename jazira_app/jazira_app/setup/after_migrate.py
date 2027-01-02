@@ -30,6 +30,7 @@ def run():
 	from jazira_app.jazira_app.setup.kassa_setup import (
 		ensure_kassa_link_fields,
 	)
+	from jazira_app.jazira_app.setup.operator_setup import ensure_operator_role
 
 	tasks = [
 		create_sales_order_print_format,
@@ -40,6 +41,7 @@ def run():
 		ensure_customer_filial_field,
 		setup_expense_allocation,
 		ensure_kassa_link_fields,
+		ensure_operator_role,
 	]
 	for fn in tasks:
 		try:

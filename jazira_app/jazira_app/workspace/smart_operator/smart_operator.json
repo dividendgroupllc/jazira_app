@@ -1,0 +1,123 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"smartop00\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Menyu va narxlar</span>\", \"col\": 12}}, {\"id\": \"smartop01\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Smart menyu va narxlar\", \"col\": 3}}, {\"id\": \"smartop02\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Yangi taom\", \"col\": 3}}, {\"id\": \"smartop03\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Taomlar\", \"col\": 3}}, {\"id\": \"smartop04\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Rasmsiz taomlar\", \"col\": 3}}, {\"id\": \"smartop05\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Kategoriyalar\", \"col\": 3}}, {\"id\": \"smartop06\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"smartop07\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Mijozlar va cheklar</span>\", \"col\": 12}}, {\"id\": \"smartop08\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mijozlar\", \"col\": 3}}, {\"id\": \"smartop09\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Yangi mijoz\", \"col\": 3}}, {\"id\": \"smartop10\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bugungi cheklar\", \"col\": 3}}, {\"id\": \"smartop11\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Bekor qilingan cheklar\", \"col\": 3}}, {\"id\": \"smartop12\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"smartop13\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\">Eslatma</span>\", \"col\": 12}}, {\"id\": \"smartop14\", \"type\": \"paragraph\", \"data\": {\"text\": \"<b>Taom vaqtincha yo'q bo'lsa:</b> Smart menyuda o'sha qatorga <b>Disabled</b> qo'ying. Item kartochkasini o'chirmang, unda taom uchala filialdan yo'qoladi.\", \"col\": 12}}, {\"id\": \"smartop15\", \"type\": \"paragraph\", \"data\": {\"text\": \"<b>Yangi taom:</b> avval <b>Yangi taom</b>da kartochka oching va guruhini to'g'ri tanlang (oshxona ekraniga shu guruh bo'yicha boradi), keyin <b>Smart menyu</b>ga qator qo'shib, narxi va kategoriyasini yozing. Retseptini menejer kiritadi.\", \"col\": 12}}, {\"id\": \"smartop16\", \"type\": \"paragraph\", \"data\": {\"text\": \"<b>O'zgarishdan keyin</b> kassada <b>Sinxronlash</b> bosilsin. Chekdagi xatoni kassir kassaning o'zida tuzatadi: bekor qilish, vozvrat yoki almashtirish.\", \"col\": 12}}]",
+ "creation": "2027-01-02 15:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "list",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Smart Operator",
+ "links": [],
+ "modified": "2027-01-02 15:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "",
+ "name": "Smart Operator",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [
+  {
+   "role": "Jazira Operator"
+  }
+ ],
+ "sequence_id": 44.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "",
+   "format": null,
+   "label": "Smart menyu va narxlar",
+   "link_to": null,
+   "stats_filter": null,
+   "type": "URL",
+   "url": "/app/ury-menu/Smart%20Menu"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "format": null,
+   "label": "Yangi taom",
+   "link_to": "Item",
+   "stats_filter": null,
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": null,
+   "label": "Taomlar",
+   "link_to": "Item",
+   "stats_filter": "[[\"Item\", \"disabled\", \"=\", 0, false], [\"Item\", \"item_group\", \"descendants of\", \"Готовый продукт\", false]]",
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Orange",
+   "doc_view": "List",
+   "format": "{} ta",
+   "label": "Rasmsiz taomlar",
+   "link_to": "Item",
+   "stats_filter": "[[\"Item\", \"disabled\", \"=\", 0, false], [\"Item\", \"item_group\", \"descendants of\", \"Готовый продукт\", false], [\"Item\", \"image\", \"is\", \"not set\", false]]",
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": null,
+   "label": "Kategoriyalar",
+   "link_to": "URY Menu Course",
+   "stats_filter": null,
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "format": null,
+   "label": "Mijozlar",
+   "link_to": "Customer",
+   "stats_filter": "[[\"Customer\", \"disabled\", \"=\", 0, false]]",
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Grey",
+   "doc_view": "New",
+   "format": null,
+   "label": "Yangi mijoz",
+   "link_to": "Customer",
+   "stats_filter": null,
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Green",
+   "doc_view": "List",
+   "format": "{} ta",
+   "label": "Bugungi cheklar",
+   "link_to": "POS Invoice",
+   "stats_filter": "[[\"POS Invoice\", \"docstatus\", \"=\", 1, false], [\"POS Invoice\", \"posting_date\", \"Timespan\", \"today\", false]]",
+   "type": "DocType",
+   "url": null
+  },
+  {
+   "color": "Red",
+   "doc_view": "List",
+   "format": "{} ta",
+   "label": "Bekor qilingan cheklar",
+   "link_to": "POS Invoice",
+   "stats_filter": "[[\"POS Invoice\", \"docstatus\", \"=\", 2, false]]",
+   "type": "DocType",
+   "url": null
+  }
+ ],
+ "title": "Smart Operator"
+}
