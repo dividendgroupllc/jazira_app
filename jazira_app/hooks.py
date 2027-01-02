@@ -164,8 +164,7 @@ override_whitelisted_methods = {
     # Desktop POS ham, ury'ning Vue POS'i ham bu metodni /api/method orqali
     # chaqiradi, ya'ni ikkalasi ham shu override'dan o'tadi.
     "ury.ury_pos.api.getRestaurantMenu": "jazira_app.overrides.ury_menu.getRestaurantMenu",
-    # ury cancel_order chekni to'g'ridan-to'g'ri bazada bekor qiladi (before_cancel
-    # hook ishlamaydi) — oshxonada tayyor bo'lgan zakaz uchun taqiq shu yerda
+    # ury cancel_order faqat menejerga so'rov qoldiradi — bu yerda chek darhol bekor bo'ladi
     "ury.ury.doctype.ury_order.ury_order.cancel_order": "jazira_app.kitchen.stock.cancel_order",
     # Stiker raqami, faol kassir va takroriy zakazdan himoya (client_ref)
     "ury.ury.doctype.ury_order.ury_order.sync_order": "jazira_app.overrides.ury_order.sync_order",

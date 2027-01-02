@@ -354,13 +354,34 @@ def order_kitchen_status(invoice: str = "", order_ref: str = ""):
 
 @frappe.whitelist()
 def cancel_order(invoice_id, reason):
-    """ury cancel_order + oshxona taqiqi."""
-    from ury.ury.doctype.ury_order.ury_order import cancel_order as ury_cancel_order
+    """Kassir chekni bekor qiladi — menejer tasdig'isiz, darhol.
 
-    doc = frappe.db.get_value("POS Invoice", invoice_id, ["name", "custom_client_ref"], as_dict=True)
-    if doc:
-        before_cancel_pos_invoice(doc)
-    return ury_cancel_order(invoice_id, reason)
+    To'langan chek ERPNext'da Cancel qilinadi va smena savdosiga kirmaydi.
+    To'lanmagan zakazga `custom_cancelled` belgisi qo'yiladi.
+    """
+    from jazira_app.overrides import order_changes
+    from jazira_app.overrides.desktop_pos import cancelPendingOrder
+    from jazira_app.overrides.pos_closing import assert_shift_open
+
+    reason = (reason or "").strip()[:140] or _("Sabab ko'rsatilmagan")
+    order_changes._lock_invoice(invoice_id)
+    doc = frappe.get_doc("POS Invoice", invoice_id)
+    order_changes._check_user(doc)
+    if doc.docstatus == 2 or doc.get("custom_cancelled"):
+        return {"status": "AlreadyCancelled"}
+
+    before_cancel_pos_invoice(doc)
+    if doc.docstatus == 0:
+        cancelPendingOrder(invoice_id, reason)
+        return {"status": "Cancelled"}
+
+    assert_shift_open(doc.pos_profile)
+    blocked = order_changes._blocked(doc)
+    if blocked:
+        frappe.throw(blocked, title=_("Bekor qilib bo'lmaydi"))
+    doc.db_set({"cancel_reason": reason, "custom_cancel_by": frappe.session.user})
+    doc.cancel()
+    return {"status": "Cancelled"}
 
 
 def before_cancel_pos_invoice(doc, method=None):
